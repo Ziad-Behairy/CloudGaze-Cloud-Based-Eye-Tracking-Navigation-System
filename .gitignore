@@ -1,0 +1,296 @@
+# CloudGaze Comprehensive .gitignore
+
+# ============================================================================
+# SECRETS & CREDENTIALS - NEVER COMMIT THESE!
+# ============================================================================
+**/firebase-adminsdk-*.json
+**/serviceAccountKey.json
+**/*-firebase-adminsdk-*.json
+.env
+.env.local
+.env.*.local
+config/secrets.py
+config/secrets.dart
+include/secrets.h
+**/google-services.json
+**/GoogleService-Info.plist
+**/*.pem
+**/*.key
+**/*.p12
+**/*.pfx
+
+# ============================================================================
+# FLUTTER / DART (Mobile App)
+# ============================================================================
+# Build outputs
+mobile_app/build/
+mobile_app/.dart_tool/
+mobile_app/.flutter-plugins
+mobile_app/.flutter-plugins-dependencies
+mobile_app/.packages
+mobile_app/pubspec.lock
+
+# Flutter/Dart generated files
+mobile_app/**/*.g.dart
+mobile_app/**/*.freezed.dart
+mobile_app/**/*.iconfig.dart
+
+# Flutter coverage
+mobile_app/coverage/
+
+# iOS
+mobile_app/ios/Flutter/flutter_export_environment.sh
+mobile_app/ios/Flutter/Flutter.framework
+mobile_app/ios/Flutter/Flutter.podspec
+mobile_app/ios/Pods/
+mobile_app/ios/.symlinks/
+mobile_app/ios/Runner/GoogleService-Info.plist
+mobile_app/ios/**/*.mode1v3
+mobile_app/ios/**/*.mode2v3
+mobile_app/ios/**/*.moved-aside
+mobile_app/ios/**/*.pbxuser
+mobile_app/ios/**/*.perspectivev3
+mobile_app/ios/**/*sync/
+mobile_app/ios/**/.sconsign.dblite
+mobile_app/ios/**/.tags*
+mobile_app/ios/**/.vagrant/
+mobile_app/ios/DerivedData/
+mobile_app/ios/build/
+
+# Android
+mobile_app/android/.gradle/
+mobile_app/android/gradle/
+mobile_app/android/build/
+mobile_app/android/captures/
+mobile_app/android/local.properties
+mobile_app/android/**/*.iml
+mobile_app/android/**/*.class
+mobile_app/android/**/*.log
+mobile_app/android/**/*.pyc
+mobile_app/android/**/*.swp
+mobile_app/android/**/.DS_Store
+mobile_app/android/**/.atom/
+mobile_app/android/**/.buildlog/
+mobile_app/android/**/.history
+mobile_app/android/**/.svn/
+mobile_app/android/.gradle
+mobile_app/android/app/google-services.json
+mobile_app/android/key.properties
+mobile_app/android/**/*.jks
+mobile_app/android/**/*.keystore
+
+# Web
+mobile_app/web/
+
+# ============================================================================
+# PYTHON (Cloud Functions)
+# ============================================================================
+# Byte-compiled / optimized / DLL files
+cloud_functions/**/__pycache__/
+cloud_functions/**/*.py[cod]
+cloud_functions/**/*$py.class
+
+# C extensions
+cloud_functions/**/*.so
+
+# Distribution / packaging
+cloud_functions/.Python
+cloud_functions/build/
+cloud_functions/develop-eggs/
+cloud_functions/dist/
+cloud_functions/downloads/
+cloud_functions/eggs/
+cloud_functions/.eggs/
+cloud_functions/lib/
+cloud_functions/lib64/
+cloud_functions/parts/
+cloud_functions/sdist/
+cloud_functions/var/
+cloud_functions/wheels/
+cloud_functions/share/python-wheels/
+cloud_functions/**/*.egg-info/
+cloud_functions/.installed.cfg
+cloud_functions/**/*.egg
+cloud_functions/MANIFEST
+
+# Virtual environments
+cloud_functions/venv/
+cloud_functions/env/
+cloud_functions/ENV/
+cloud_functions/env.bak/
+cloud_functions/venv.bak/
+
+# PyCharm
+cloud_functions/.idea/
+
+# Jupyter Notebook
+cloud_functions/**/*.ipynb_checkpoints
+
+# pytest
+cloud_functions/.pytest_cache/
+cloud_functions/.tox/
+cloud_functions/.nox/
+
+# mypy
+cloud_functions/.mypy_cache/
+cloud_functions/.dmypy.json
+cloud_functions/dmypy.json
+
+# Pyre type checker
+cloud_functions/.pyre/
+
+# pytype static type analyzer
+cloud_functions/.pytype/
+
+# Firebase
+cloud_functions/.firebase/
+cloud_functions/firebase-debug.log
+cloud_functions/firestore-debug.log
+cloud_functions/ui-debug.log
+cloud_functions/database-debug.log
+cloud_functions/pubsub-debug.log
+cloud_functions/firebase-debug.*.log
+
+# ============================================================================
+# ESP32 / PlatformIO (Embedded Controller)
+# ============================================================================
+esp32_controller/.pio/
+esp32_controller/.vscode/
+esp32_controller/.pioenvs/
+esp32_controller/.piolibdeps/
+esp32_controller/lib/readme.txt
+esp32_controller/.clang_complete
+esp32_controller/.gcc-flags.json
+esp32_controller/**/*.bin
+esp32_controller/**/*.elf
+esp32_controller/**/*.hex
+esp32_controller/**/*.map
+
+# Secrets - DO NOT COMMIT
+esp32_controller/include/config.h
+esp32_controller/include/secrets.h
+
+# Keep example configs
+!esp32_controller/include/config.h.example
+
+# ============================================================================
+# NODE.JS / REACT (Web Dashboard)
+# ============================================================================
+web_dashboard/node_modules/
+web_dashboard/.pnp
+web_dashboard/.pnp.js
+web_dashboard/build/
+web_dashboard/dist/
+
+# Testing
+web_dashboard/coverage/
+
+# Production
+web_dashboard/.env.production.local
+
+# Misc
+web_dashboard/.DS_Store
+web_dashboard/npm-debug.log*
+web_dashboard/yarn-debug.log*
+web_dashboard/yarn-error.log*
+web_dashboard/lerna-debug.log*
+web_dashboard/.eslintcache
+
+# ============================================================================
+# GENERAL DEVELOPMENT
+# ============================================================================
+# IDEs
+.vscode/
+!.vscode/extensions.json
+!.vscode/settings.json.example
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.settings/
+*.sublime-project
+*.sublime-workspace
+
+# OS files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+Desktop.ini
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+.npm
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.swp
+*~.nib
+local.properties
+
+# Build artifacts
+build/
+dist/
+out/
+*.o
+*.a
+*.so
+*.dylib
+*.dll
+*.exe
+
+# Test coverage
+coverage/
+.nyc_output/
+*.lcov
+
+# Documentation build
+docs/_build/
+site/
+
+# ============================================================================
+# PROJECT-SPECIFIC
+# ============================================================================
+# User calibration data (for privacy)
+calibrations/*.json
+!calibrations/example_calibration.json
+
+# Telemetry logs
+telemetry_logs/
+logs/
+
+# Test outputs
+test_outputs/
+test_results/
+
+# Large media files (use Git LFS if needed)
+**/*.mp4
+**/*.avi
+**/*.mov
+!docs/demo.mp4
+
+# Database dumps
+*.sql
+*.db
+*.sqlite
+*.sqlite3
+
+# Backup files
+*.backup
+backup/
+backups/
+
+# TODO: Remove this after adding actual config files
+# !examples/**/*_example.*
