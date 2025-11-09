@@ -1,0 +1,86 @@
+/**
+ * CloudGaze ESP32 Configuration
+ *
+ * IMPORTANT: Copy this file to config.h and fill in your credentials
+ * DO NOT commit config.h to Git (it's in .gitignore)
+ *
+ * cp include/config.h.example include/config.h
+ * nano include/config.h
+ */
+
+#ifndef CONFIG_H
+#define CONFIG_H
+
+// ============================================================================
+// WiFi Configuration
+// ============================================================================
+#define WIFI_SSID "Your_WiFi_Network_Name"
+#define WIFI_PASSWORD "Your_WiFi_Password"
+
+// ============================================================================
+// Firebase Configuration
+// ============================================================================
+// Firebase Realtime Database URL (without https:// and without trailing /)
+// Example: "cloudgaze-demo.firebaseio.com"
+#define FIREBASE_HOST "YOUR_PROJECT_ID.firebaseio.com"
+
+// Firebase Database Secret (Legacy token)
+// Get this from: Firebase Console → Project Settings → Service Accounts → Database Secrets
+#define FIREBASE_AUTH "YOUR_DATABASE_SECRET_KEY_HERE"
+
+// ============================================================================
+// Device Configuration
+// ============================================================================
+// Unique device identifier (must match Firebase database entry)
+#define DEVICE_ID "ESP32_001"
+
+// ============================================================================
+// Motor Configuration
+// ============================================================================
+// UART pins for hoverboard communication
+#define MOTOR_TX_PIN 17  // TX from ESP32 to hoverboard
+#define MOTOR_RX_PIN 16  // RX from hoverboard to ESP32 (optional)
+
+// Motor speed limits (-1000 to 1000)
+#define MAX_SPEED 1000
+#define MIN_SPEED -1000
+
+// Default speeds for commands
+#define FORWARD_SPEED 800
+#define TURN_SPEED_FAST 800
+#define TURN_SPEED_SLOW 400
+
+// ============================================================================
+// Safety Configuration
+// ============================================================================
+// Watchdog timeout (milliseconds)
+// Motors will stop if no command received for this duration
+#define WATCHDOG_TIMEOUT_MS 5000
+
+// Emergency stop button pin (optional)
+#define EMERGENCY_PIN 4
+
+// ============================================================================
+// Telemetry Configuration
+// ============================================================================
+// How often to upload telemetry to Firebase (milliseconds)
+#define TELEMETRY_INTERVAL_MS 1000
+
+// Battery monitoring (if you have a voltage divider)
+// Set to true if you have battery monitoring hardware
+#define BATTERY_MONITORING_ENABLED false
+#define BATTERY_ADC_PIN 34
+
+// ============================================================================
+// Debug Configuration
+// ============================================================================
+// Enable serial debug output
+#define DEBUG_ENABLED true
+
+// Serial baud rate for debugging
+#define DEBUG_BAUD_RATE 115200
+
+// Motor UART baud rate
+#define MOTOR_BAUD_RATE 115200
+
+#endif // CONFIG_H
